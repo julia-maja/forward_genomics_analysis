@@ -122,27 +122,27 @@ for species in matrix.columns:
             matrix.loc[gene, species] = "L"
             updated_count += 1
 
-        if loss_status == "FI"
+        if loss_status == "FI":
             matrix.loc[gene, species] = "FI"
             updated_count += 1
 
-        if loss_status == "I"
+        if loss_status == "I":
             matrix.loc[gene, species] = "I"
             updated_count += 1
 
-        if loss_status == "PG"
+        if loss_status == "PG":
             matrix.loc[gene, species] = "PG"
             updated_count += 1
 
-        if loss_status == "PP"
+        if loss_status == "PP":
             matrix.loc[gene, species] = "PP"
             updated_count += 1
 
-        if loss_status == "UL"
+        if loss_status == "UL":
             matrix.loc[gene, species] = "UL"
             updated_count += 1
 
-        if loss_status == "PI"
+        if loss_status == "PI":
             matrix.loc[gene, species] = "PI"
             updated_count += 1
         
