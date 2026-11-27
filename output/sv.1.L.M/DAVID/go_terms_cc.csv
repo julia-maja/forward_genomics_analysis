@@ -1,0 +1,7 @@
+"Category","Term","Count","List Total","Pop Hits","Pop Total","P-Value","Benjamini","Fold Enrichment","Bonferroni","FDR","Fisher Exact","Full Term","User Ids"
+"GOTERM_CC_DIRECT","endocytic vesicle","3","107","27","17640","1.14e-2","1.00e+0","18.32","6.39e-1","1.00e+0","5.71e-4","GO:0030139~endocytic vesicle","LOC120825210,PLEKHG6,LOC120825029"
+"GOTERM_CC_DIRECT","guanylate cyclase complex, soluble","2","107","6","17640","3.55e-2","1.00e+0","54.95","9.60e-1","1.00e+0","5.38e-4","GO:0008074~guanylate cyclase complex, soluble","LOC120810392,LOC120817360"
+"GOTERM_CC_DIRECT","kinetochore","3","107","64","17640","5.67e-2","1.00e+0","7.73","9.94e-1","1.00e+0","6.91e-3","GO:0000776~kinetochore","CENPI,LOC120812784,TPRB"
+"GOTERM_CC_DIRECT","midbody","3","107","68","17640","6.31e-2","1.00e+0","7.27","9.97e-1","1.00e+0","8.17e-3","GO:0030496~midbody","CEP126,SPARTB,LOC120825210"
+"GOTERM_CC_DIRECT","ciliary base","2","107","13","17640","7.54e-2","1.00e+0","25.36","9.99e-1","1.00e+0","2.72e-3","GO:0097546~ciliary base","CEP126,IFT56"
+

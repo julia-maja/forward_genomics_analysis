@@ -1,0 +1,11 @@
+"Category","Term","Count","List Total","Pop Hits","Pop Total","P-Value","Benjamini","Fold Enrichment","Bonferroni","FDR","Fisher Exact","Full Term","User Ids"
+"GOTERM_MF_DIRECT","cholesterol binding","3","106","36","17761","1.91e-2","1.00e+0","13.96","9.29e-1","1.00e+0","1.28e-3","GO:0015485~cholesterol binding","GRAMD1C,LOC120810056,PROM2"
+"GOTERM_MF_DIRECT","dynactin binding","2","106","8","17761","4.63e-2","1.00e+0","41.89","9.98e-1","1.00e+0","9.65e-4","GO:0034452~dynactin binding","LOC120809572,LOC120812486"
+"GOTERM_MF_DIRECT","phosphatidylinositol-3,4-bisphosphate binding","2","106","8","17761","4.63e-2","1.00e+0","41.89","9.98e-1","1.00e+0","9.65e-4","GO:0043325~phosphatidylinositol-3,4-bisphosphate binding","SESTD1,HIP1RA"
+"GOTERM_MF_DIRECT","phosphatidylinositol-3,5-bisphosphate binding","2","106","8","17761","4.63e-2","1.00e+0","41.89","9.98e-1","1.00e+0","9.65e-4","GO:0080025~phosphatidylinositol-3,5-bisphosphate binding","SESTD1,HIP1RA"
+"GOTERM_MF_DIRECT","JUN kinase binding","2","106","9","17761","5.20e-2","1.00e+0","37.23","9.99e-1","1.00e+0","1.24e-3","GO:0008432~JUN kinase binding","LOC120812447,MAPK8IP2"
+"GOTERM_MF_DIRECT","MAP kinase scaffold activity","2","106","10","17761","5.76e-2","1.00e+0","33.51","1.00e+0","1.00e+0","1.54e-3","GO:0005078~MAP kinase scaffold activity","LOC120812447,MAPK8IP2"
+"GOTERM_MF_DIRECT","guanyl-nucleotide exchange factor activity","5","106","263","17761","7.07e-2","1.00e+0","3.19","1.00e+0","1.00e+0","2.07e-2","GO:0005085~guanyl-nucleotide exchange factor activity","FGD5A,PLEKHG6,LOC120810034,LOC120825029,LOC120831945"
+"GOTERM_MF_DIRECT","cytoskeletal adaptor activity","2","106","15","17761","8.51e-2","1.00e+0","22.34","1.00e+0","1.00e+0","3.52e-3","GO:0008093~cytoskeletal adaptor activity","LOC120809572,LOC120812486"
+"GOTERM_MF_DIRECT","dynein complex binding","2","106","16","17761","9.05e-2","1.00e+0","20.94","1.00e+0","1.00e+0","4.01e-3","GO:0070840~dynein complex binding","LOC120809572,LOC120812486"
+
