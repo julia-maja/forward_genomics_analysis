@@ -108,8 +108,7 @@ for species in matrix.columns:
         parts = gene_id.split("#")
       
         if len(parts) < 2:
-            print(f"WARNING: Could not parse projection '{projection}' "
-                    f"in {meta_file}")
+            print("WARNING: Could not parse gene_id")
             continue
       
         gene_id = parts[1]
