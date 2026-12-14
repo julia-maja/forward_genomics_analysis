@@ -43,7 +43,7 @@ else:
     )
 
 # Column names in loss_summary.tsv
-gene_column = "entry"
+gene_column = "entry" 
 status_column = "status"
 
 
@@ -100,6 +100,21 @@ for species in matrix.columns:
         species_folder / "loss_summary.tsv",
         sep="\t"
     )
+    
+    #from the loss_summary file, change the entry column to only take the gene name
+    #expected structure: transcript#gene#chain
+    for index, row in loss_summary.iterrows():
+        gene_id = row[gene_column]
+        parts = gene_id.split("#")
+      
+        if len(parts) < 2:
+            print(f"WARNING: Could not parse projection '{projection}' "
+                    f"in {meta_file}")
+            continue
+      
+        gene_id = parts[1]
+        row[gene_column] = gene_id
+    
 
     loss_dict = dict(zip(
         loss_summary[gene_column],
