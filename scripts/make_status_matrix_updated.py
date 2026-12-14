@@ -89,7 +89,7 @@ for species in matrix.columns:
         print(f"  WARNING: Multiple folders found for '{species}':")
         for folder in matching_folders:
             print(f"    {folder.name}")
-        continue
+        
 
     species_folder = matching_folders[0]
 
