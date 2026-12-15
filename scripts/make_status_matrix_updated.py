@@ -103,18 +103,17 @@ for species in matrix.columns:
     
     #from the loss_summary file, change the entry column to only take the gene name
     #expected structure: transcript#gene#chain
-    for index, row in loss_summary.iterrows():
-        gene_id = row[gene_column]
+    def getGene(gene_id):
         parts = gene_id.split("#")
       
         if len(parts) < 2:
-            print("WARNING: Could not parse gene_id")
-            continue
+            print(f"WARNING: Could not parse {gene_id}")
+            return gene_id
       
-        gene_id = parts[1]
-        row[gene_column] = gene_id
+        return parts[1]
+        
+    loss_summary[gene_column].apply(getGene)
     
-
     loss_dict = dict(zip(
         loss_summary[gene_column],
         loss_summary[status_column]
