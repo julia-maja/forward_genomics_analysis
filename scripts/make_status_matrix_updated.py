@@ -112,7 +112,7 @@ for species in matrix.columns:
       
         return parts[1]
         
-    loss_summary[gene_column].apply(getGene)
+    loss_summary[gene_column] = loss_summary[gene_column].apply(getGene)
     
     loss_dict = dict(zip(
         loss_summary[gene_column],
