@@ -67,24 +67,32 @@ enrichplot::dotplot(enrichFrame, x = "GeneRatio", color = "p.adjust", title = "T
 
 #david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDFunctAnnotClusterReport_diurnal vs all cow ref_2026-11-08.csv")
 
-david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDFunctAnnotClusterReport_crepuscular vs all cow ref_2026-11-08.csv")
-david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDFunctAnnotClusterReport_crepuscular_2026-11-10.csv")
+# david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDFunctAnnotClusterReport_crepuscular vs all cow ref_2026-11-08.csv")
+# david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDFunctAnnotClusterReport_crepuscular_2026-11-10.csv")
+
+david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDChartReport_cathemeral losses_2026-12-16.csv")
+david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDChartReport_diurnal losses_2026-12-16.csv")
+
+david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDChartReport_vesper_losses_cow_ref_2026-12-17.csv")
+david_results <- read.csv("C:\\Users\\ameli\\Downloads\\DAVIDChartReport_artio_diurnal_losses_stringent_2026-12-17.csv")
 
 david_top <- david_results %>% filter(!is.na(Benjamini), Benjamini > 0, is.finite(Benjamini)) %>%
   arrange(Benjamini) %>%
   #slice_head(n = 25) %>%
   mutate(Term_label = str_trunc(Term, 75), Term_label = reorder(Term_label, Fold.Enrichment))
 
+category_name <- "KEGG_PATHWAY"
+
 david_top %>%
-  filter(Category == "KEGG_PATHWAY") %>%
+  #filter(Category == category_name) %>%
   arrange(Benjamini) %>%
   slice_head(n = 27) %>%
   ggplot(., aes(x = Fold.Enrichment, y = Term_label, size = Count,color = -log10(Benjamini))) +
   geom_point() + scale_color_gradient(low = "steelblue", high = "red", name = "-log10(Benjamini)") +
-  labs(title = "DAVID Functional Annotation Results", subtitle = "Top 27 annotations ranked by adjusted p-value",
-       x = "Fold enrichment", y = NULL, size = "Gene count") +
+  labs(title = category_name, x = "Fold enrichment", y = NULL, size = "Gene count") +
   theme_bw() +
-  theme(axis.text.y = element_text(size = 9),plot.title = element_text(face = "bold")) 
+  theme(axis.text.y = element_text(size = 9),plot.title = element_text(face = "bold")) +
+  facet_wrap(~Category, scales = "free_y")
 
 
 # Section 3: volcano plot + gene intactness boxplots ----------------------------------

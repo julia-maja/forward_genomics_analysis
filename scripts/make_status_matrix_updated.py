@@ -107,7 +107,6 @@ for species in matrix.columns:
         parts = gene_id.split("#")
       
         if len(parts) < 2:
-            print(f"WARNING: Could not parse {gene_id}")
             return gene_id
       
         return parts[1]

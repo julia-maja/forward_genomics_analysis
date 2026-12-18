@@ -14,14 +14,19 @@ library(tidyverse)
 library(ggrepel)
 library(ggridges)
 library(phytools)
+library(GO.db)
+library(enrichplot)
+library(clusterProfiler)
+library(org.Bt.eg.db) #Bos taurus
+
 source(here("Amelia_scriptz/sleep_functions.R"))
 source("Amelia_scriptz/Amelia_delta_code.R")
 
 # Section 1: Load in the data  --------------------------------------------
 
-gene_data <- read.delim(here("mammal_matrix_human_L_M.tsv"))  #human reference, lost = 0 % intactness, missing = NA % intactness
+#gene_data <- read.delim(here("mammal_matrix_human_L_M.tsv"))  #human reference, lost = 0 % intactness, missing = NA % intactness
 
-#gene_data <- read.delim(here("mammal_matrix_cow_L_M.tsv")) #cow reference, lost = 0 % intactness, missing = NA % intactness
+gene_data <- read.delim(here("mammal_matrix_cow_L_M.tsv")) #cow reference, lost = 0 % intactness, missing = NA % intactness
 
 #read in the mammal diel activity pattern data
 df_diel <- readRDS(here("TOGA_species_with_diel_genome_taxonomy_info.rds"))
@@ -700,3 +705,116 @@ dev.off()
 overall_intactness <- gene_data %>% t() %>% as.data.frame()
 colnames(test) <- test[1,]
 
+
+
+# Section: Loss status analysis -------------------------------------------
+
+gene_status <- read.delim(here("mammal_matrix_cow_status.tsv"))
+
+#still some species with numbers
+test <- apply(gene_status[, -1], 2, function(x) gsub("\\.", "", x))
+test <- apply(test[, -1], 2, function(x) gsub("\\d+", "Unknown", x))
+
+gene_status <- as.data.frame(cbind(gene_status[, 1], test)) %>% rename(., element = V1)
+
+df_diel <- readRDS(here("TOGA_species_with_diel_genome_taxonomy_info.rds")) %>% filter(!is.na(diel)) #742 species
+
+#make a version with the diel and taxonomic info
+
+gene_status_wide <- gene_status %>% t() %>% as.data.frame()
+colnames(gene_status_wide) <- gene_status_wide[1,]
+gene_status_wide <- gene_status_wide[2:nrow(gene_status_wide),]
+gene_status_wide$tips <- rownames(gene_status_wide)
+gene_status_wide <- merge(df_diel[, c("Cox_tree_tips", "tips", "Order", "Family", "diel")], gene_status_wide, by = "tips", all = TRUE)
+
+#save out
+saveRDS(gene_status_wide, here("mammal_matrix_cow_status_wide_diel_taxonomy.rds"))
+
+#look at gene losses in specific orders or families
+
+clocK_gene_list <- c("CLOCK", "PER1", "PER2", "CRY2", "CRY1", "ARNTL", "CSNK1D", "CSNK1E", "NPAS2", "NR1D1") #cow clock genes
+visual_gene_list <- c("RHO", "OPN3", "OPN4", "OPN5", "RGR", "RRH") #visual gene list
+
+test <- gene_status_wide %>% filter(Order == "Artiodactyla") %>% 
+  select("tips", "diel", "Order", "Family", all_of(clocK_gene_list), all_of(visual_gene_list))
+
+ggplot(test, aes(x = diel, fill = CRY2)) + geom_bar(stat = "count", position = position_dodge())
+
+#check for any other big losses
+all_the_same = apply(test, 2, function(x) all(x %in% c("L")))
+
+#all_unknown <- all_the_same[all_the_same == TRUE]
+
+all_the_same <- all_the_same[all_the_same == TRUE]
+
+lost_genes <- test %>% select(tips, names(all_the_same)) #%>% select(-names(all_unknown))
+
+data.frame(genes = names(all_the_same)) %>% write_tsv(., here("diel_gene_lists/cow_reference_cathemeral_losses.tsv"))
+
+#make a list of all the background vs foreground species
+foreground <- df_diel %>% filter(diel == "crepuscular" & Order == "Artiodactyla") %>% 
+  filter(tips %in% colnames(gene_status)) %>% pull(tips)
+
+background <- df_diel %>% filter(diel != "crepuscular" & Order == "Artiodactyla") %>% 
+  filter(tips %in% colnames(gene_status)) %>%  pull(tips)
+
+
+#filter for genes lost in all foreground species and intact in all the background species
+foreground_genes <- gene_status %>% dplyr::select(element, all_of(foreground))
+background_genes <- gene_status %>% dplyr::select(element, all_of(background))
+
+#gene should be lost in any foreground species (across all rows) but not lost in all foreground species
+
+all_the_same = apply(foreground_genes, 1, function(x) any(x %in% c("L")))
+
+lost_genes <- foreground_genes[all_the_same,]
+ 
+all_the_same = apply(background_genes, 1, function(x) all(!x %in% c("L")))
+
+present_genes <- background_genes[all_the_same,]
+
+#take the intersection between the two (genes both lost in cathemeral species but not lost in non cathemeral species)
+#final_genes <- present_genes %>% filter(element %in% lost_genes$element)
+final_genes <- lost_genes %>% filter(element %in% present_genes$element)
+
+#how many are lost
+final_long <- final_genes %>% t() %>% as.data.frame()
+colnames(final_long) <- final_long[1,]
+final_long <- final_long[2:nrow(final_long),]
+
+lost_list <- list()
+for(i in colnames(final_long)){
+  lost_count <- final_long %>% group_by(.[,i]) %>%
+    summarize(count = n())
+  lost_count <- lost_count[lost_count$`.[, i]` == "L", "count"]
+  lost_list[i] <- lost_count
+}
+
+#use to filter the original dataframe
+test <- as.data.frame(lost_list) %>% t() %>% as.data.frame() %>% rename(., lost_count = V1)
+test$element <- rownames(test)
+
+final_genes <- merge(test, final_genes, by = "element")
+
+#can now filter out by number of losses
+final_genes_filtered <- filter(final_genes, lost_count >1)
+
+gene_list <- final_genes_filtered %>% select(element)
+
+#save out for DAVID analysis
+write_tsv(gene_list, here("diel_gene_lists/crepuscular_artio_gene_losses_stringent.tsv"))
+
+#gene_status %>% select(element) %>% write_tsv(., here("diel_gene_lists/cow_reference_background_genes.tsv"))
+
+#fast and loose enrichment analysis
+# enrichFrame <- enrichGO(gene = gene_list$element,
+#                         OrgDb = org.Bt.eg.db,
+#                         keyType = "SYMBOL", ont = "ALL",
+#                         pAdjustMethod = "BH", pvalueCutoff = 0.05, qvalueCutoff = 0.2)
+# 
+# barplot(enrichFrame, x = "GeneRatio", color = "p.adjust", title = "Top 15 of GO Enrichment",
+#         showCategory = 15, label_format = 80)
+# 
+# enrichplot::dotplot(enrichFrame, x = "GeneRatio", color = "p.adjust", title = "Top 15 of GO Enrichment",
+#                     showCategory = 15, label_format = 80)
+# 
